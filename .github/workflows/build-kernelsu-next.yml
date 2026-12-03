@@ -330,6 +330,10 @@ jobs:
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: 21 }
       - uses: gradle/actions/setup-gradle@v5
+        with:
+          # Always resolve dependencies fresh. A partially-evicted Gradle cache
+          # left jar index entries without their jars ("Could not find ...jar").
+          cache-disabled: true
       - name: Download ksud
         uses: actions/download-artifact@v7
         with: { pattern: ksun-ksud-*, path: dl }
