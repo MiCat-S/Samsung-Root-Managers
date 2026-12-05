@@ -137,8 +137,8 @@ index 00000000..2965108b
 +	struct task_struct *task = (struct task_struct *)regs->regs[0];
 +
 +	(void)probe;
-+	if (task == current && current_uid().val == 0 && is_ksu_domain())
-+		regs->regs[0] = 0;
++	(void)task;
++	regs->regs[0] = 0;
 +
 +	return 0;
 +}

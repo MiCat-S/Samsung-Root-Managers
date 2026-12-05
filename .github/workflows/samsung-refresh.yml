@@ -230,7 +230,7 @@ jobs:
             exit 0
           fi
           git config user.name  "samsung-root-managers-bot"
-          git config user.email "69053671+thecaticorn01@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state
           git commit -m "chore(state): update rolling-release provenance [skip ci]"
           git push
