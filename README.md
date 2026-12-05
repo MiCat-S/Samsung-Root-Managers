@@ -28,12 +28,15 @@ Logs and build-mapping files are **not** attached.
 
 The manual [Build diabl0w KernelSU (S25 Ultra)](../../actions/workflows/build-diabl0w.yml)
 workflow builds the complete `diabl0w/KernelSU` implementation at
-`76a088c5fbff0ec0e5e2a14372e892c1e06da319`. This revision was tested on an
-SM-S9380 running `6.6.98-android15-8` with 4K pages: root and the existing
-Zygisk Next, LSPosed and HMA modules worked. It avoids the global
-`faccessat` / `newfstatat` kprobes in our other backends. Its existing DEFEX
-branch bypass also preserves our policy of allowing all tasks, including
-`ch_zygote`; the BakaSU/Next patches are deliberately not applied.
+`76a088c5fbff0ec0e5e2a14372e892c1e06da319`, plus
+`patches/diabl0w-selinux-hide-timing.patch` (backporting upstream KernelSU PRs
+`#3936`, `#3964`, `#3969`, and `#3981` so `my_setprocattr` parses contexts once
+against the backup policy and avoids the App Zygote A−B timing asymmetry). This
+base revision was tested on an SM-S9380 running `6.6.98-android15-8` with 4K
+pages: root and the existing Zygisk Next, LSPosed and HMA modules worked. It
+avoids the global `faccessat` / `newfstatat` kprobes in our other backends. Its
+existing DEFEX branch bypass also preserves our policy of allowing all tasks,
+including `ch_zygote`; the BakaSU/Next patches are deliberately not applied.
 
 Run it from Actions and download **`diabl0w-s25u-bundle`** from that run. It
 contains the matched ARM64 manager APK, `ksud` with the newly built

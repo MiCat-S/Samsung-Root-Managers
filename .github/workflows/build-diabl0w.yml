@@ -10,6 +10,7 @@ permissions:
 # Samsung patches install global syscall probes and must not be applied here.
 env:
   UPSTREAM_SHA: 76a088c5fbff0ec0e5e2a14372e892c1e06da319
+  PATCH: patches/diabl0w-selinux-hide-timing.patch
   STOREPASS: samsung-diabl0w
   KEY_ALIAS: diabl0w
 
@@ -41,6 +42,8 @@ jobs:
           SIZE=$(wc -c < cert.der)
           SIZE_HEX=$(printf '0x%x' "$SIZE")
           HASH=$(sha256sum cert.der | cut -d ' ' -f 1)
+          PATCH_HASH=$(sha256sum "$PATCH" | cut -d ' ' -f 1)
+          git -C src apply --check "$GITHUB_WORKSPACE/$PATCH"
           VERSION=$((30000 + $(git -C src rev-list --count HEAD)))
           {
             echo "cert_size=$SIZE_HEX"
@@ -49,6 +52,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
           {
             echo "Source: diabl0w/KernelSU@$UPSTREAM_SHA"
+            echo "Kernel patch: $PATCH (sha256: $PATCH_HASH)"
             echo "Build workflow: $GITHUB_REPOSITORY@$GITHUB_SHA"
             echo "Driver version: $VERSION"
             echo "KMI: android15-6.6 (ARM64, 4K pages)"
@@ -73,11 +77,17 @@ jobs:
       options: --privileged
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         with:
           repository: diabl0w/KernelSU
           ref: ${{ env.UPSTREAM_SHA }}
           fetch-depth: 0
           path: src
+      - name: Apply SELinux hide timing fix
+        run: |
+          set -euo pipefail
+          git -C src apply --check "$GITHUB_WORKSPACE/$PATCH"
+          git -C src apply "$GITHUB_WORKSPACE/$PATCH"
       - name: Build the phone's ARM64 module
         working-directory: src/kernel
         run: |
