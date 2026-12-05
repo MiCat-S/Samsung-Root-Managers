@@ -11,8 +11,8 @@
   "manager_version_code": "35304",
   "cert_size_hex": "0x351",
   "cert_hash": "61e388dda40c78b8c1d3261be82edf67412c82fe9a39f0d9035685146b55ab57",
-  "release_updated_utc": "2026-12-04 18:44 UTC",
-  "last_run_utc": "2026-12-04 18:44 UTC",
+  "release_updated_utc": "2026-12-05 11:05 UTC",
+  "last_run_utc": "2026-12-05 11:05 UTC",
   "assets": [
     "BakaSU-Samsung_35304-8b98ae91_arm64-v8a.apk",
     "BakaSU-Samsung_35304-8b98ae91_armeabi-v7a.apk",
