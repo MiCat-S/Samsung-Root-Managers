@@ -193,7 +193,7 @@ jobs:
           test "${#APKS[@]}" -eq 1
           SIGNER="$ANDROID_HOME/build-tools/37.0.0/apksigner"
           "$SIGNER" verify --verbose --print-certs "${APKS[0]}" | tee apk-signature.txt
-          ACTUAL_HASH=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' apk-signature.txt)
+          ACTUAL_HASH=$(sed -n 's/^V2 Signer: certificate SHA-256 digest: //p' apk-signature.txt)
           test "$ACTUAL_HASH" = "$EXPECTED_HASH"
           python3 - "${APKS[0]}" <<'PY'
           import sys
